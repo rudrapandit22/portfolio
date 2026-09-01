@@ -60,19 +60,22 @@ const Hero = () => {
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.87, 0, 0.13, 1] }}
-          className="flex items-center justify-between gap-4"
+          className="relative flex items-center justify-between gap-4"
         >
-          <a href="/" className="font-bold tracking-tight text-sm sm:text-base text-foreground">
+          <a href="/" className="font-bold tracking-tight text-sm sm:text-base text-foreground z-10">
             RP
           </a>
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+          <nav 
+            aria-label="Primary navigation" 
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-muted absolute left-1/2 -translate-x-1/2 whitespace-nowrap z-10"
+          >
             {navItems.map((item) => (
               <a key={item.href} href={item.href} className="hover:text-foreground transition-colors">
                 {item.label}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 z-10">
             <button
               onClick={toggleTheme}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}

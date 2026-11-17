@@ -1,7 +1,40 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Mail, Phone, Github, Linkedin, Moon, Sun } from 'lucide-react';
+import { ArrowLeft, FileText, Code2, Layout, Cpu, ExternalLink, Moon, Sun } from 'lucide-react';
 import { motion } from 'framer-motion';
+
+const resumeOptions = [
+  {
+    id: 'fullstack',
+    title: 'Full Stack Developer',
+    description: 'Complete resume highlighting full-stack development skills including React, Node.js, Express, MongoDB, and AI integration.',
+    icon: <Code2 size={28} strokeWidth={1.5} />,
+    color: 'from-blue-500/10 to-purple-500/10',
+    borderColor: 'hover:border-blue-500/40',
+    iconColor: 'text-blue-500',
+    link: 'https://drive.google.com/file/d/1tWgb7vbN45vBpbjWOciwe_txc-svTwZQ/view?usp=drive_link',
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend Developer',
+    description: 'Focused resume showcasing frontend expertise in React.js, Next.js, TypeScript, Tailwind CSS, and responsive UI design.',
+    icon: <Layout size={28} strokeWidth={1.5} />,
+    color: 'from-emerald-500/10 to-teal-500/10',
+    borderColor: 'hover:border-emerald-500/40',
+    iconColor: 'text-emerald-500',
+    link: 'https://drive.google.com/file/d/1BRwcFI-qYr9kaONm-ev4S9p2OfB_0M1B/view?usp=drive_link',
+  },
+  {
+    id: 'software-engineer',
+    title: 'Software Engineer',
+    description: 'Comprehensive resume covering software engineering fundamentals, system design, data structures, and development practices.',
+    icon: <Cpu size={28} strokeWidth={1.5} />,
+    color: 'from-orange-500/10 to-rose-500/10',
+    borderColor: 'hover:border-orange-500/40',
+    iconColor: 'text-orange-500',
+    link: 'https://drive.google.com/file/d/1DldBAlQrEONC4mv12ohaWkuFAx28lByo/view?usp=drive_link',
+  },
+];
 
 const Resume = () => {
   const [isDark, setIsDark] = useState(() => {
@@ -33,12 +66,12 @@ const Resume = () => {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.1 }
+      transition: { staggerChildren: 0.15, delayChildren: 0.2 }
     }
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 30 },
     visible: { 
       opacity: 1, 
       y: 0, 
@@ -67,171 +100,85 @@ const Resume = () => {
           Resume / Rudra Pandit
         </h1>
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={toggleTheme}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-border bg-surface/70 hover:bg-surface text-muted hover:text-foreground transition-all duration-300 backdrop-blur shadow-sm hover:scale-105 active:scale-95"
-          >
-            {isDark ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
-          </button>
-          <a 
-            href="https://drive.google.com/file/d/1FNCP4uHuANjC7U1Q8dqGywQcQj1LbgOf/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-foreground text-background font-medium rounded-full hover:scale-105 transition-all duration-300 text-sm shadow-sm"
-          >
-            <ExternalLink size={16} />
-            <span>View Resume PDF</span>
-          </a>
-        </div>
+        <button
+          onClick={toggleTheme}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-border bg-surface/70 hover:bg-surface text-muted hover:text-foreground transition-all duration-300 backdrop-blur shadow-sm hover:scale-105 active:scale-95"
+        >
+          {isDark ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
+        </button>
       </motion.header>
 
-      {/* Main Resume Content */}
+      {/* Main Content */}
       <motion.main 
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="flex-1 max-w-4xl w-full mx-auto px-6 py-8 md:py-12 flex flex-col gap-8"
+        className="flex-1 max-w-4xl w-full mx-auto px-6 py-12 md:py-20 flex flex-col items-center"
       >
-        {/* Name & Contact */}
-        <motion.div variants={itemVariants} className="text-center border-b border-border pb-8">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">RUDRA PANDIT</h1>
-          <p className="text-muted text-lg mt-2 font-medium">Frontend Developer | Full-Stack Developer | AI Full Stack</p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-sm text-muted">
-            <a href="tel:+918851788584" className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
-              <Phone size={14} /> +91-8851788584
-            </a>
-            <a href="mailto:work.wrudra@gmail.com" className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
-              <Mail size={14} /> work.wrudra@gmail.com
-            </a>
-            <a href="https://linkedin.com/in/rudrapandit-" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
-              <Linkedin size={14} /> LinkedIn
-            </a>
-            <a href="https://github.com/rudrapandit25" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
-              <Github size={14} /> GitHub
-            </a>
+        {/* Title Section */}
+        <motion.div variants={itemVariants} className="text-center mb-12 md:mb-16">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-surface border border-border mb-6">
+            <FileText size={28} strokeWidth={1.5} className="text-foreground" />
           </div>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-3">
+            Choose Your Resume
+          </h2>
+          <p className="text-muted text-lg max-w-lg mx-auto">
+            Select the resume version that best fits the role you're exploring.
+          </p>
         </motion.div>
 
-        {/* Professional Summary */}
-        <motion.section variants={itemVariants}>
-          <h2 className="text-xl font-bold tracking-tight text-foreground mb-3 uppercase">Professional Summary</h2>
-          <p className="text-muted leading-relaxed">
-            Full-stack developer with hands-on experience building and shipping AI-integrated web applications using React.js, Node.js, Express.js, and MongoDB. Comfortable across the stack, from designing responsive, mobile-first UIs to building RESTful APIs and integrating JWT authentication. Experienced with Generative AI integration using the OpenAI API and Google Gemini AI, including Retrieval-Augmented Generation (RAG) and prompt engineering.
-          </p>
-        </motion.section>
+        {/* Resume Cards */}
+        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+          {resumeOptions.map((option) => (
+            <motion.a
+              key={option.id}
+              variants={itemVariants}
+              href={option.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`group relative flex flex-col items-center text-center p-8 md:p-10 rounded-2xl border border-border bg-surface/50 backdrop-blur-sm ${option.borderColor} hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden`}
+            >
+              {/* Gradient background on hover */}
+              <div className={`absolute inset-0 bg-gradient-to-br ${option.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl`} />
+              
+              <div className="relative z-10 flex flex-col items-center">
+                {/* Icon */}
+                <div className={`mb-5 ${option.iconColor} transition-colors duration-300`}>
+                  {option.icon}
+                </div>
 
-        {/* Work Experience */}
-        <motion.section variants={itemVariants}>
-          <h2 className="text-xl font-bold tracking-tight text-foreground mb-4 uppercase">Work Experience</h2>
-          <div className="border-l-2 border-border pl-6 space-y-2">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <h3 className="font-semibold text-foreground text-lg">Web Development Intern</h3>
-              <span className="text-sm text-muted font-medium">Mar 2026 – May 2026</span>
-            </div>
-            <p className="text-muted font-medium">Axlero Innovative Solutions (Remote)</p>
-            <ul className="mt-3 space-y-2 text-muted list-disc list-outside ml-4">
-              <li>Built and enhanced multiple React.js UI components spanning the product's core feature areas, translating design and product requirements into functional, reusable frontend code.</li>
-              <li>Collaborated closely with the product team to debug and resolve recurring issues in the React.js codebase, including state-handling bugs and rendering inconsistencies.</li>
-              <li>Worked within a live team codebase using Git, authoring structured commits and pull requests and following code review best practices.</li>
-            </ul>
-          </div>
-        </motion.section>
+                {/* Title */}
+                <h3 className="text-lg font-semibold text-foreground mb-3 tracking-tight">
+                  {option.title}
+                </h3>
 
-        {/* Projects */}
-        <motion.section variants={itemVariants}>
-          <h2 className="text-xl font-bold tracking-tight text-foreground mb-4 uppercase">Projects</h2>
-          <div className="space-y-6">
-            <div className="bg-surface rounded-xl border border-border p-6">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
-                <h3 className="font-semibold text-foreground text-lg">StreetStore – E-Commerce Web App</h3>
-                <a href="https://streetstorefrontend.vercel.app" target="_blank" rel="noopener noreferrer" className="text-sm text-muted hover:text-foreground inline-flex items-center gap-1 transition-colors">
-                  Live <ExternalLink size={12} />
-                </a>
+                {/* Description */}
+                <p className="text-muted text-sm leading-relaxed mb-6">
+                  {option.description}
+                </p>
+
+                {/* CTA */}
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground opacity-70 group-hover:opacity-100 transition-opacity duration-300">
+                  View Resume
+                  <ExternalLink size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+                </span>
               </div>
-              <p className="text-sm text-muted mb-2 font-medium">React.js, Node.js, Express.js, MongoDB, JWT Authentication</p>
-              <ul className="space-y-1 text-muted text-sm list-disc list-outside ml-4">
-                <li>Built a full-stack e-commerce application with product listings, category browsing, and a live-updating shopping cart.</li>
-                <li>Implemented a complete checkout flow secured with JWT-based user authentication for persistent, protected sessions.</li>
-                <li>Designed a responsive, mobile-first UI in React.js, managing cart and authentication state across the app.</li>
-              </ul>
-            </div>
+            </motion.a>
+          ))}
+        </div>
 
-            <div className="bg-surface rounded-xl border border-border p-6">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
-                <h3 className="font-semibold text-foreground text-lg">AI Resume Builder</h3>
-                <a href="https://aresumeibuilder.vercel.app" target="_blank" rel="noopener noreferrer" className="text-sm text-muted hover:text-foreground inline-flex items-center gap-1 transition-colors">
-                  Live <ExternalLink size={12} />
-                </a>
-              </div>
-              <p className="text-sm text-muted mb-2 font-medium">Next.js, TypeScript, MongoDB, Tailwind CSS, Google Gemini AI</p>
-              <ul className="space-y-1 text-muted text-sm list-disc list-outside ml-4">
-                <li>Built a full-stack resume builder with a guided 8-step wizard covering Personal Info, Education, Experience, Projects, Skills, Certifications, and Summary.</li>
-                <li>Integrated Google Gemini AI to auto-generate professional summaries and project descriptions.</li>
-                <li>Designed a fully responsive, glassmorphism-style UI with a live resume preview.</li>
-              </ul>
-            </div>
-          </div>
-        </motion.section>
-
-        {/* Technical Skills */}
-        <motion.section variants={itemVariants}>
-          <h2 className="text-xl font-bold tracking-tight text-foreground mb-4 uppercase">Technical Skills</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-surface rounded-xl border border-border p-4">
-              <h3 className="font-semibold text-foreground text-sm uppercase tracking-wider mb-2">Frontend</h3>
-              <p className="text-muted text-sm">React.js, Next.js, JavaScript (ES6+), TypeScript, HTML5, CSS3, Tailwind CSS</p>
-            </div>
-            <div className="bg-surface rounded-xl border border-border p-4">
-              <h3 className="font-semibold text-foreground text-sm uppercase tracking-wider mb-2">Backend</h3>
-              <p className="text-muted text-sm">Node.js, Express.js, RESTful API Design, JWT Authentication</p>
-            </div>
-            <div className="bg-surface rounded-xl border border-border p-4">
-              <h3 className="font-semibold text-foreground text-sm uppercase tracking-wider mb-2">AI & GenAI</h3>
-              <p className="text-muted text-sm">OpenAI API (GPT), Google Gemini AI, RAG, Prompt Engineering</p>
-            </div>
-            <div className="bg-surface rounded-xl border border-border p-4">
-              <h3 className="font-semibold text-foreground text-sm uppercase tracking-wider mb-2">Database & Tools</h3>
-              <p className="text-muted text-sm">MongoDB, Mongoose, SQL, Git, GitHub, Postman, Vercel</p>
-            </div>
-          </div>
-        </motion.section>
-
-        {/* Education */}
-        <motion.section variants={itemVariants}>
-          <h2 className="text-xl font-bold tracking-tight text-foreground mb-4 uppercase">Education</h2>
-          <div className="space-y-4">
-            <div className="border-l-2 border-border pl-6">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                <h3 className="font-semibold text-foreground">B.Tech, Computer Science & Engineering</h3>
-                <span className="text-sm text-muted font-medium">2023 – 2026</span>
-              </div>
-              <p className="text-muted text-sm mt-1">ABESIT, Ghaziabad (Dr. A.P.J. Abdul Kalam Technical University), CGPA: 6.8</p>
-            </div>
-          </div>
-        </motion.section>
-
-        {/* Certifications */}
-        <motion.section variants={itemVariants} className="pb-8">
-          <h2 className="text-xl font-bold tracking-tight text-foreground mb-4 uppercase">Certifications</h2>
-          <div className="space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-start gap-1">
-              <span className="font-medium text-foreground">Technology Job Simulation</span>
-              <span className="text-muted text-sm sm:ml-auto">Deloitte (via Forage)</span>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:items-start gap-1">
-              <span className="font-medium text-foreground">Foundations of Coding Full-Stack</span>
-              <span className="text-muted text-sm sm:ml-auto">Microsoft</span>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:items-start gap-1">
-              <span className="font-medium text-foreground">Full Stack Web Development</span>
-              <span className="text-muted text-sm sm:ml-auto">GeeksforGeeks</span>
-            </div>
-          </div>
-        </motion.section>
+        {/* Subtle note */}
+        <motion.p 
+          variants={itemVariants}
+          className="mt-10 text-sm text-muted/60 text-center"
+        >
+          All resumes open as PDFs in Google Drive.
+        </motion.p>
       </motion.main>
+
       {/* Spacer for dock */}
       <div className="dock-spacer" />
     </div>

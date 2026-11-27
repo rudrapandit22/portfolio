@@ -1,9 +1,9 @@
 import React from 'react';
 
 const HoverLink = ({ href, label, hoverText }) => (
-  <a 
-    href={href} 
-    target="_blank" 
+  <a
+    href={href}
+    target="_blank"
     rel="noopener noreferrer"
     className="group relative grid overflow-hidden font-medium text-muted hover:text-foreground transition-colors duration-500"
   >
@@ -22,12 +22,12 @@ const Footer = () => {
       <div className="font-bold tracking-tight text-lg text-foreground">
         RUDRA PANDIT
       </div>
-      
+
       <div className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-sm tracking-widest">
         <HoverLink href="https://wa.me/918851788584" label="WHATSAPP" hoverText="+91 8851788584" />
         <HoverLink href="mailto:work.wrudra@gmail.com" label="EMAIL" hoverText="SEND MESSAGE" />
         <HoverLink href="https://linkedin.com/in/rudrapandit-" label="LINKEDIN" hoverText="@RUDRAPANDIT" />
-        <HoverLink href="https://github.com/rudrapandit25" label="GITHUB" hoverText="@RUDRAPANDIT25" />
+        <HoverLink href="https://github.com/rudrapandit22" label="GITHUB" hoverText="@RUDRAPANDIT25" />
         <HoverLink href="https://www.instagram.com/_rudrapandit_/" label="INSTAGRAM" hoverText="@_RUDRAPANDIT_" />
       </div>
 
